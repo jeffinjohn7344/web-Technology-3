@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveEasy Car Rental Service</title>
+
+    <!--
+        23CS2049 - Web Technology Lab   URK24CS1115
+        Ex No:3 | Design a Web Page using HTML and CSS
+    -->
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f6f8;
+            color: #1c2b39;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+
+        h2 {
+            color: #d35400;
+            border-bottom: 2px solid #d35400;
+            padding-bottom: 8px;
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* Header */
+        header {
+            background: #1c2b39;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 1.4em;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        nav a:link {
+            color: white;
+        }
+
+        nav a:visited {
+            color: #d0d5da;
+        }
+
+        nav a:hover {
+            background: #d35400;
+            color: white;
+        }
+
+        nav a:active {
+            background: #a83f00;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(rgba(28, 43, 57, 0.75), rgba(28, 43, 57, 0.75)),
+                        url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1400&q=80");
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.8em;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto 25px;
+            font-size: 1.1em;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #d35400;
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #a83f00;
+        }
+
+        /* About */
+        .about {
+            text-align: center;
+            background: white;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        /* Cards (Cars / Drivers) */
+        .cards {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            background: white;
+            width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card h3 {
+            color: #1c2b39;
+            margin: 15px 15px 5px;
+        }
+
+        .card p {
+            margin: 0 15px 15px;
+            color: #555;
+        }
+
+        /* Categories - multi-column */
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .columns > div {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .columns h3 {
+            color: #d35400;
+            margin-bottom: 10px;
+        }
+
+        .columns ul {
+            list-style: none;
+        }
+
+        .columns li {
+            padding: 6px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .columns li:last-child {
+            border-bottom: none;
+        }
+
+        /* Gallery */
+        #gallery {
+            text-align: center;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Reviews */
+        .review {
+            background: white;
+            border-left: 4px solid #d35400;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .review p {
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+
+        .review h4 {
+            color: #d35400;
+        }
+
+        /* Contact */
+        #contact {
+            text-align: center;
+            background: white;
+        }
+
+        #contact p {
+            font-size: 1.1em;
+            margin: 8px 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #1c2b39;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .columns {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <div class="logo">🚗 DriveEasy Car Rental Service</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#cars">Cars</a>
+        <a href="#drivers">Drivers</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <h1>Drive Your Dream Car</h1>
+    <p>
+        Rent affordable, luxury and premium cars for your family trips,
+        business travel and weekend adventures.
+    </p>
+    <a href="#cars" class="btn">Explore Cars</a>
+</section>
+
+<!-- About -->
+<section class="about">
+    <h2>About Us</h2>
+    <p>
+        Welcome to DriveEasy Car Rental Service.
+        We provide well-maintained cars at affordable prices.
+        Choose from hatchbacks, sedans, SUVs and luxury vehicles with
+        24/7 customer support and easy online booking.
+    </p>
+</section>
+
+<!-- Cars -->
+<section id="cars">
+    <h2>Available Cars</h2>
+    <div class="cards">
+        <div class="card">
+            <img src="swift.jpg" onerror="this.src='https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=500&q=80'" alt="Maruti Swift">
+            <h3>Maruti Swift</h3>
+            <p>Affordable hatchback for city travel.</p>
+        </div>
+        <div class="card">
+            <img src="creta.jpg" onerror="this.src='https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=500&q=80'" alt="Hyundai Creta">
+            <h3>Hyundai Creta</h3>
+            <p>Comfortable SUV for family trips.</p>
+        </div>
+        <div class="card">
+            <img src="fortuner.jpg" onerror="this.src='https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=500&q=80'" alt="Toyota Fortuner">
+            <h3>Toyota Fortuner</h3>
+            <p>Luxury SUV with premium features.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Categories -->
+<section>
+    <h2>Car Categories</h2>
+    <div class="columns">
+        <div>
+            <h3>Economy Cars</h3>
+            <ul>
+                <li>Swift</li>
+                <li>WagonR</li>
+                <li>Tiago</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Sedan Cars</h3>
+            <ul>
+                <li>Honda City</li>
+                <li>Verna</li>
+                <li>Ciaz</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Luxury SUVs</h3>
+            <ul>
+                <li>Fortuner</li>
+                <li>Innova Hycross</li>
+                <li>BMW X5</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Drivers -->
+<section id="drivers">
+    <h2>Professional Drivers</h2>
+    <div class="cards">
+        <div class="card">
+            <img src="driver1.jpg" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80'" alt="Ravi Kumar">
+            <h3>Ravi Kumar</h3>
+            <p>10+ Years Driving Experience</p>
+        </div>
+        <div class="card">
+            <img src="driver2.jpg" onerror="this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=500&q=80'" alt="Arun Raj">
+            <h3>Arun Raj</h3>
+            <p>Luxury Vehicle Specialist</p>
+        </div>
+        <div class="card">
+            <img src="driver3.jpg" onerror="this.src='https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&q=80'" alt="Manoj">
+            <h3>Manoj</h3>
+            <p>Outstation Trip Expert</p>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+    <h2>Car Gallery</h2>
+    <div class="gallery">
+        <img src="swift.jpg" onerror="this.src='https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=500&q=80'" alt="Swift">
+        <img src="creta.jpg" onerror="this.src='https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=500&q=80'" alt="Creta">
+        <img src="fortuner.jpg" onerror="this.src='https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=500&q=80'" alt="Fortuner">
+        <img src="hero.jpg" onerror="this.src='https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=500&q=80'" alt="Fleet">
+    </div>
+</section>
+
+<!-- Reviews -->
+<section>
+    <h2>Customer Reviews</h2>
+    <div class="review">
+        <p>"Excellent service and clean cars. Highly recommended!"</p>
+        <h4>- Rahul</h4>
+    </div>
+    <div class="review">
+        <p>"Easy booking process and friendly drivers."</p>
+        <h4>- Priya</h4>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>📧 driveeasy@gmail.com</p>
+    <p>📞 +91 9876543210</p>
+    <p>📍 Coimbatore, Tamil Nadu</p>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2026 DriveEasy Car Rental Service</p>
+</footer>
+
+</body>
+</html>
